@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ragothaman S — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --onyx:#07070D;
+  --deep:#0D0D18;
+  --charcoal:#161622;
+  --smoke:#22223A;
+  --gold:#C8A96E;
+  --gold2:#E2C98A;
+  --gold-glow:rgba(200,169,110,0.18);
+  --silver:#7A7F9A;
+  --ivory:#F0EAE0;
+  --white:#FFFFFF;
+  --card-bg:rgba(22,22,34,0.95);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--onyx);color:var(--ivory);overflow-x:hidden;}
+
+/* ── CURSOR ── */
+#cur{width:7px;height:7px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#cur-ring{width:34px;height:34px;border:1px solid rgba(200,169,110,.45);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .12s ease;}
+body:has(a:hover) #cur,body:has(button:hover) #cur{width:14px;height:14px;background:var(--gold2);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--onyx);}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* ── GRAIN ── */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.5;}
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 8vw;}
+
+/* 3D floating particles */
+.particles{position:absolute;inset:0;pointer-events:none;}
+.particle{position:absolute;border-radius:50%;background:var(--gold);animation:float-particle linear infinite;}
+@keyframes float-particle{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:1;}90%{opacity:.4;}100%{transform:translateY(-10vh) scale(1);opacity:0;}}
+
+/* Grid lines */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,169,110,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,169,110,.04) 1px,transparent 1px);background-size:70px 70px;pointer-events:none;transform:perspective(800px) rotateX(12deg);transform-origin:center bottom;}
+
+/* Glowing orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orb-pulse 6s ease-in-out infinite alternate;}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(200,169,110,.12),transparent 70%);top:-100px;right:-100px;}
+.orb2{width:350px;height:350px;background:radial-gradient(circle,rgba(46,80,164,.1),transparent 70%);bottom:-50px;left:-50px;animation-delay:-3s;}
+@keyframes orb-pulse{from{opacity:.6;transform:scale(1);}to{opacity:1;transform:scale(1.15);}}
+
+.hero-content{position:relative;z-index:2;max-width:800px;}
+.hero-line{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.hero-line-bar{width:44px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+.hero-line-text{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:400;}
+
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,9vw,110px);font-weight:700;line-height:.95;color:var(--ivory);letter-spacing:-2px;margin-bottom:20px;animation:hero-reveal 1.2s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-name em{color:var(--gold);font-style:italic;display:block;}
+@keyframes hero-reveal{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-sub{font-size:13px;color:var(--silver);letter-spacing:1.5px;line-height:2;margin-bottom:40px;max-width:540px;animation:hero-reveal .9s .2s both;}
+
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px;animation:hero-reveal .9s .35s both;}
+.pill{display:flex;align-items:center;gap:7px;padding:8px 18px;border-radius:2px;font-size:12px;text-decoration:none;border:1px solid rgba(200,169,110,.18);color:rgba(255,255,255,.55);background:rgba(255,255,255,.03);transition:all .25s;letter-spacing:.5px;}
+.pill:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,169,110,.07);}
+
+.hero-stats{display:flex;gap:0;animation:hero-reveal .9s .5s both;}
+.stat{padding:0 36px;border-right:1px solid rgba(255,255,255,.07);}
+.stat:first-child{padding-left:0;}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);line-height:1;}
+.stat-l{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--silver);margin-top:5px;}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:500;background:rgba(7,7,13,.88);backdrop-filter:blur(24px);border-bottom:1px solid rgba(200,169,110,.1);padding:0 8vw;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);padding:15px 0;letter-spacing:1px;font-style:italic;}
+.nav-links{display:flex;}
+.nav-a{padding:17px 15px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--silver);text-decoration:none;position:relative;transition:color .2s;}
+.nav-a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--gold);transition:all .3s;}
+.nav-a:hover{color:var(--gold);}
+.nav-a:hover::after{left:15px;right:15px;}
+
+/* ── SECTION BASE ── */
+.sec{padding:110px 8vw;position:relative;overflow:hidden;}
+.sec-alt{background:var(--deep);}
+.sec-eye{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sec-eye-bar{width:24px;height:1px;background:var(--gold);}
+.sec-eye-txt{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,54px);color:var(--ivory);line-height:1.05;margin-bottom:56px;}
+
+/* ── ABOUT ── */
+.about-body{display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:start;}
+.about-text{font-size:16px;line-height:2.1;color:var(--silver);border-left:2px solid var(--gold);padding-left:28px;}
+.about-aside{display:flex;flex-direction:column;gap:14px;}
+.about-tag{background:rgba(200,169,110,.06);border:1px solid rgba(200,169,110,.15);border-radius:3px;padding:14px 18px;font-size:12px;color:var(--gold2);letter-spacing:.5px;display:flex;align-items:center;gap:10px;transition:all .25s;}
+.about-tag:hover{background:rgba(200,169,110,.12);transform:translateX(4px);}
+.about-tag-icon{font-size:16px;width:22px;flex-shrink:0;}
+
+/* ── SKILLS ── */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:10px;max-width:920px;}
+.s-chip{padding:9px 20px;border:1px solid rgba(200,169,110,.16);background:rgba(200,169,110,.04);color:rgba(240,234,224,.7);font-size:12px;letter-spacing:.5px;border-radius:2px;transition:all .2s;cursor:default;}
+.s-chip:hover{background:rgba(200,169,110,.12);border-color:var(--gold);color:var(--gold);}
+
+/* ════════════════════════════════
+   EXPERIENCE CAROUSEL
+════════════════════════════════ */
+.exp-sec{padding:110px 0;background:var(--onyx);position:relative;overflow:hidden;}
+.exp-sec-head{padding:0 8vw;margin-bottom:60px;}
+
+/* Ambient depth lines */
+.exp-depth{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.exp-depth::before{content:'';position:absolute;left:50%;top:50%;width:900px;height:900px;border:1px solid rgba(200,169,110,.04);border-radius:50%;transform:translate(-50%,-50%);}
+.exp-depth::after{content:'';position:absolute;left:50%;top:50%;width:600px;height:600px;border:1px solid rgba(200,169,110,.06);border-radius:50%;transform:translate(-50%,-50%);}
+
+/* Stage: 3D perspective container */
+.carousel-stage{
+  width:100%;
+  height:360px;
+  position:relative;
+  perspective:1100px;
+  perspective-origin:50% 50%;
+}
+.carousel-belt{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+}
+
+/* Each card */
+.c-card{
+  position:absolute;
+  width:340px;
+  height:300px;
+  left:50%;
+  top:50%;
+  transform-origin:center center;
+  transform-style:preserve-3d;
+  cursor:pointer;
+  transition:transform .8s cubic-bezier(.25,.46,.45,.94),opacity .8s ease,filter .8s ease;
+}
+.c-card-face{
+  width:100%;height:100%;
+  background:linear-gradient(145deg,rgba(28,28,40,.97),rgba(14,14,22,.99));
+  border:1px solid rgba(200,169,110,.13);
+  border-radius:12px;
+  padding:30px 28px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  transition:border-color .4s,box-shadow .4s;
+  transform:translateX(-50%) translateY(-50%);
+}
+/* shimmer top line */
+.c-card-face::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s;}
+.c-card.active .c-card-face{border-color:rgba(200,169,110,.38);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(200,169,110,.07);}
+.c-card.active .c-card-face::before{opacity:1;}
+
+.c-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:700;color:rgba(200,169,110,.05);position:absolute;top:-8px;right:14px;line-height:1;pointer-events:none;user-select:none;}
+.c-period{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.c-period::before{content:'';width:16px;height:1px;background:var(--gold);}
+.c-role{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ivory);line-height:1.2;margin-bottom:6px;}
+.c-company{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--silver);margin-bottom:18px;}
+.c-brief{font-size:12px;color:rgba(255,255,255,.38);line-height:1.7;}
+.c-hint{position:absolute;bottom:18px;right:20px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,169,110,.4);display:flex;align-items:center;gap:6px;transition:color .3s;}
+.c-hint::after{content:'→';transition:transform .3s;}
+.c-card.active .c-hint{color:var(--gold);}
+.c-card.active:hover .c-hint::after{transform:translateX(4px);}
+
+/* Carousel nav */
+.carousel-nav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:36px;padding:0 8vw;}
+.c-btn{width:50px;height:50px;border-radius:50%;background:rgba(200,169,110,.07);border:1px solid rgba(200,169,110,.22);color:var(--gold);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;position:relative;overflow:hidden;}
+.c-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scale(0);border-radius:50%;transition:transform .3s;z-index:0;}
+.c-btn:hover::before{transform:scale(1);}
+.c-btn:hover{color:var(--onyx);}
+.c-btn span{position:relative;z-index:1;}
+.c-dots{display:flex;gap:7px;align-items:center;}
+.c-dot{width:5px;height:5px;border-radius:50%;background:rgba(200,169,110,.2);border:none;cursor:pointer;transition:all .35s;padding:0;}
+.c-dot.on{background:var(--gold);width:22px;border-radius:3px;}
+.c-prog{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--silver);min-width:52px;text-align:center;}
+.c-prog em{color:var(--gold);font-style:normal;}
+
+/* ════════════════════════════════
+   FULLSCREEN EXPERIENCE MODAL
+════════════════════════════════ */
+.exp-modal{
+  display:none;
+  position:fixed;inset:0;
+  z-index:8000;
+  align-items:center;justify-content:center;
+  padding:24px;
+}
+.exp-modal.open{display:flex;}
+.exp-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(16px);cursor:pointer;}
+.exp-modal-box{
+  position:relative;z-index:1;
+  width:100%;max-width:780px;
+  max-height:90vh;overflow-y:auto;
+  background:linear-gradient(160deg,var(--charcoal),var(--deep));
+  border:1px solid rgba(200,169,110,.22);
+  border-radius:16px;
+  padding:0;
+  animation:modal-in .5s cubic-bezier(.16,1,.3,1) forwards;
+  box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(200,169,110,.06);
+  overflow:hidden;
+}
+@keyframes modal-in{from{opacity:0;transform:scale(.93) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+.exp-modal-header{
+  padding:36px 40px 28px;
+  border-bottom:1px solid rgba(200,169,110,.1);
+  position:relative;
+  background:linear-gradient(180deg,rgba(200,169,110,.05),transparent);
+}
+.exp-modal-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 40%,transparent);}
+.exp-modal-num{font-family:'Cormorant Garamond',serif;font-size:100px;font-weight:700;color:rgba(200,169,110,.05);position:absolute;top:-10px;right:30px;line-height:1;pointer-events:none;}
+.exp-modal-period{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.exp-modal-period::before{content:'';width:20px;height:1px;background:var(--gold);}
+.exp-modal-role{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--ivory);line-height:1.15;margin-bottom:6px;}
+.exp-modal-company{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--silver);}
+.exp-modal-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--silver);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.exp-modal-close:hover{background:rgba(200,169,110,.15);border-color:var(--gold);color:var(--gold);}
+
+.exp-modal-body{padding:32px 40px 40px;}
+.exp-modal-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.exp-modal-label::after{content:'';flex:1;height:1px;background:rgba(200,169,110,.15);}
+.exp-modal-bullets{list-style:none;display:flex;flex-direction:column;gap:16px;}
+.exp-modal-bullets li{
+  display:flex;gap:16px;
+  font-size:14px;color:rgba(240,234,224,.75);line-height:1.75;
+  padding:16px 20px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:8px;
+  transition:all .25s;
+}
+.exp-modal-bullets li:hover{background:rgba(200,169,110,.05);border-color:rgba(200,169,110,.15);}
+.exp-modal-bullets li .bul-icon{color:var(--gold);font-size:10px;margin-top:5px;flex-shrink:0;}
+.exp-modal-bullets li .bul-text strong{color:var(--gold2);font-weight:500;}
+.exp-modal-nav{display:flex;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);}
+.exp-modal-nav-btn{flex:1;padding:13px;border:1px solid rgba(200,169,110,.2);background:rgba(200,169,110,.05);color:var(--gold);border-radius:8px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.exp-modal-nav-btn:hover{background:rgba(200,169,110,.12);}
+
+/* ── EDUCATION ── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.edu-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:28px;position:relative;overflow:hidden;transition:all .3s;transform-style:preserve-3d;}
+.edu-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
+.edu-card:hover{border-color:rgba(200,169,110,.25);transform:translateY(-4px) rotateX(2deg);}
+.edu-deg{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--ivory);margin-bottom:8px;}
+.edu-school{font-size:13px;color:var(--silver);margin-bottom:4px;}
+.edu-year{font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;}
+.edu-grade{font-size:12px;color:rgba(255,255,255,.35);margin-top:10px;font-style:italic;}
+
+/* ── ACTIVITIES ── */
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;}
+.act-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:22px;transition:all .3s;transform-style:preserve-3d;cursor:default;}
+.act-card:hover{border-color:rgba(200,169,110,.22);transform:translateY(-3px) rotateX(1.5deg);box-shadow:0 20px 50px rgba(0,0,0,.35);}
+.act-yr{font-size:9px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.act-ttl{font-size:14px;font-weight:500;color:var(--ivory);margin-bottom:8px;line-height:1.4;}
+.act-dsc{font-size:12px;color:var(--silver);line-height:1.6;}
+
+/* ── CONTACT ── */
+.contact-sec{background:var(--charcoal);border-top:1px solid rgba(200,169,110,.1);padding:100px 8vw;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;}
+.contact-sec::before{content:'';position:absolute;left:50%;top:50%;width:700px;height:700px;background:radial-gradient(circle,rgba(200,169,110,.05),transparent 60%);transform:translate(-50%,-50%);pointer-events:none;}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:54px;color:var(--ivory);margin-bottom:10px;position:relative;}
+.contact-sub{font-size:12px;color:var(--silver);letter-spacing:1.5px;margin-bottom:36px;}
+.contact-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.c-pill{display:flex;align-items:center;gap:8px;background:rgba(200,169,110,.07);border:1px solid rgba(200,169,110,.2);color:var(--gold2);padding:12px 24px;border-radius:4px;font-size:13px;text-decoration:none;transition:all .25s;}
+.c-pill:hover{background:var(--gold);color:var(--onyx);}
+
+footer{background:var(--onyx);border-top:1px solid rgba(255,255,255,.04);padding:26px 8vw;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.5px;}
+footer span{color:var(--gold);}
+
+/* ════════════════════════════════
+   MASTER CONTROL PANEL
+════════════════════════════════ */
+#admin-trigger{position:fixed;bottom:26px;right:26px;background:var(--charcoal);border:1px solid rgba(200,169,110,.28);color:var(--gold);width:50px;height:50px;border-radius:50%;font-size:19px;cursor:pointer;z-index:9997;box-shadow:0 0 30px rgba(200,169,110,.1);transition:all .3s;}
+#admin-trigger:hover{background:var(--gold);color:var(--onyx);transform:rotate(90deg);}
+#control-panel{display:none;position:fixed;inset:0;background:var(--deep);z-index:10001;overflow-y:auto;}
+#control-panel.open{display:block;}
+.cp-hdr{background:var(--charcoal);border-bottom:1px solid rgba(200,169,110,.18);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.cp-hdr h1{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);}
+.cp-close-btn{background:rgba(200,169,110,.08);border:1px solid rgba(200,169,110,.25);color:var(--gold);padding:7px 18px;border-radius:4px;cursor:pointer;font-family:'Jost',sans-serif;font-size:12px;transition:all .2s;}
+.cp-close-btn:hover{background:var(--gold);color:var(--onyx);}
+.cp-body{padding:24px 28px;display:grid;grid-template-columns:190px 1fr;gap:20px;min-height:calc(100vh - 58px);}
+.cp-nav{display:flex;flex-direction:column;gap:2px;}
+.cp-ni{background:none;border:none;color:rgba(255,255,255,.3);padding:10px 13px;border-radius:5px;text-align:left;cursor:pointer;font-size:13px;font-family:'Jost',sans-serif;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.cp-ni:hover,.cp-ni.on{background:rgba(200,169,110,.07);color:var(--gold2);}
+.cp-ni.on{color:var(--gold);}
+.cp-sec{display:none;} .cp-sec.on{display:block;}
+.cp-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:20px;margin-bottom:12px;}
+.cp-card h3{color:var(--gold2);font-size:13px;margin-bottom:13px;font-weight:500;}
+.cpi{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:5px;padding:8px 11px;color:white;font-family:'Jost',sans-serif;font-size:13px;margin-bottom:8px;outline:none;transition:border-color .2s;}
+.cpi:focus{border-color:var(--gold);}
+.cpi::placeholder{color:rgba(255,255,255,.18);}
+.cpta{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:5px;padding:8px 11px;color:white;font-family:'Jost',sans-serif;font-size:13px;margin-bottom:8px;outline:none;resize:vertical;min-height:80px;}
+.cp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cplbl{color:rgba(255,255,255,.3);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;display:block;}
+.cpbtn{background:var(--gold);color:var(--onyx);border:none;padding:8px 16px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:600;font-family:'Jost',sans-serif;}
+.cp-save{background:var(--gold);color:var(--onyx);border:none;padding:12px 24px;border-radius:5px;font-size:13px;font-weight:700;font-family:'Jost',sans-serif;cursor:pointer;width:100%;margin-top:6px;}
+.ilist{display:flex;flex-direction:column;gap:7px;margin-bottom:9px;}
+.icard{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.icard-t{color:rgba(255,255,255,.75);font-size:13px;}
+.icard-s{color:rgba(255,255,255,.28);font-size:11px;margin-top:1px;}
+.icard-a{display:flex;gap:4px;}
+.ibtn{background:rgba(255,255,255,.05);border:none;color:rgba(255,255,255,.3);width:26px;height:26px;border-radius:4px;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.ibtn:hover{background:rgba(200,169,110,.14);color:var(--gold);}
+.ibtn.del:hover{background:rgba(160,30,30,.25);color:#e74c3c;}
+.addbtn{background:rgba(200,169,110,.06);border:1px dashed rgba(200,169,110,.28);color:var(--gold);padding:9px;border-radius:6px;cursor:pointer;font-size:12px;width:100%;font-family:'Jost',sans-serif;transition:background .2s;}
+.addbtn:hover{background:rgba(200,169,110,.12);}
+
+/* Modals */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10002;align-items:center;justify-content:center;padding:20px;}
+.mo.open{display:flex;}
+.mb{background:var(--charcoal);border:1px solid rgba(200,169,110,.18);border-radius:10px;width:100%;max-width:620px;max-height:88vh;overflow-y:auto;padding:26px;position:relative;}
+.mb h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:4px;}
+.mb .ms{color:var(--silver);font-size:12px;margin-bottom:18px;}
+.mc{position:absolute;top:13px;right:15px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--silver);}
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:10px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.fg input,.fg textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:8px 11px;font-family:'Jost',sans-serif;font-size:13px;color:white;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg textarea{resize:vertical;min-height:90px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.bp{background:var(--gold);color:var(--onyx);border:none;padding:10px 22px;border-radius:5px;font-size:13px;font-weight:700;font-family:'Jost',sans-serif;cursor:pointer;width:100%;margin-top:6px;}
+
+/* Toast */
+.toast{position:fixed;bottom:86px;right:24px;background:linear-gradient(135deg,#0d2e0d,#1a4a1a);border:1px solid rgba(80,180,80,.3);color:#90ee90;padding:10px 18px;border-radius:5px;font-size:12px;z-index:99999;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero,.sec,.exp-sec-head,.carousel-nav,.contact-sec,footer{padding-left:6vw;padding-right:6vw;}
+  nav{padding:0 6vw;}
+  .about-body{grid-template-columns:1fr;}
+  .edu-grid{grid-template-columns:1fr;}
+  .cp-body{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:20px;}
+  .stat{border-right:none;padding:0 20px 0 0;}
+  .exp-modal-box{padding:0;}
+  .exp-modal-header,.exp-modal-body{padding:24px;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="toast" id="toast">✓ Saved</div>
+<button id="admin-trigger" onclick="toggleCP()" title="Master Control">⚙</button>
+
+<!-- ════════════════════════════════
+     MASTER CONTROL PANEL
+════════════════════════════════ -->
+<div id="control-panel">
+  <div class="cp-hdr">
+    <h1>Master Control Panel</h1>
+    <button class="cp-close-btn" onclick="toggleCP()">✕ Back to Portfolio</button>
+  </div>
+  <div class="cp-body">
+    <div class="cp-nav">
+      <div style="color:rgba(255,255,255,.2);font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:5px 13px;margin-bottom:2px;">Edit</div>
+      <button class="cp-ni on" onclick="cpNav('profile')" id="nav-profile">👤 Profile</button>
+      <button class="cp-ni" onclick="cpNav('summary')" id="nav-summary">📝 Summary</button>
+      <button class="cp-ni" onclick="cpNav('skills')" id="nav-skills">⚡ Skills</button>
+      <button class="cp-ni" onclick="cpNav('experience')" id="nav-experience">💼 Experience</button>
+      <button class="cp-ni" onclick="cpNav('education')" id="nav-education">🎓 Education</button>
+      <button class="cp-ni" onclick="cpNav('activities')" id="nav-activities">🏆 Activities</button>
+      <div style="color:rgba(255,255,255,.2);font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:5px 13px;margin:10px 0 2px;">Actions</div>
+      <button class="cp-ni" onclick="saveAll()" style="color:var(--gold);">💾 Save All</button>
+      <button class="cp-ni" onclick="toggleCP()">👁 View Portfolio</button>
+    </div>
+    <div style="overflow-y:auto;">
+      <div class="cp-sec on" id="cp-profile">
+        <div class="cp-card">
+          <h3>Profile & Contact</h3>
+          <span class="cplbl">Full Name</span><input class="cpi" id="p-name">
+          <span class="cplbl">Professional Title</span><input class="cpi" id="p-title">
+          <span class="cplbl">Subtitle</span><input class="cpi" id="p-desc">
+          <div class="cp2"><div><span class="cplbl">Phone</span><input class="cpi" id="p-phone"></div><div><span class="cplbl">Email</span><input class="cpi" id="p-email"></div></div>
+          <div class="cp2"><div><span class="cplbl">Location</span><input class="cpi" id="p-location"></div><div><span class="cplbl">LinkedIn</span><input class="cpi" id="p-linkedin"></div></div>
+          <div class="cp2"><div><span class="cplbl">Years Exp</span><input class="cpi" id="p-exp"></div><div><span class="cplbl">Projects</span><input class="cpi" id="p-projects"></div></div>
+          <div class="cp2"><div><span class="cplbl">Lives Impacted</span><input class="cpi" id="p-impact"></div><div><span class="cplbl">Events</span><input class="cpi" id="p-events"></div></div>
+          <button class="cp-save" onclick="saveAll()">💾 Save Changes</button>
+        </div>
+      </div>
+      <div class="cp-sec" id="cp-summary">
+        <div class="cp-card"><h3>Summary</h3><textarea class="cpta" id="s-text" style="min-height:140px;"></textarea><button class="cp-save" onclick="saveAll()">💾 Save</button></div>
+      </div>
+      <div class="cp-sec" id="cp-skills">
+        <div class="cp-card"><h3>Skills — ✕ to remove</h3><div class="ilist" id="skills-list"></div><div style="display:flex;gap:7px;margin-top:6px;"><input class="cpi" id="new-skill" placeholder="Type skill + Enter" style="margin:0;flex:1;"><button class="cpbtn" onclick="addSkill()">+ Add</button></div></div>
+      </div>
+      <div class="cp-sec" id="cp-experience">
+        <div class="cp-card"><h3>Work Experience</h3><div class="ilist" id="exp-list"></div><button class="addbtn" onclick="openExpM()">+ Add Experience</button></div>
+      </div>
+      <div class="cp-sec" id="cp-education">
+        <div class="cp-card"><h3>Education</h3><div class="ilist" id="edu-list"></div><button class="addbtn" onclick="openEduM()">+ Add Education</button></div>
+      </div>
+      <div class="cp-sec" id="cp-activities">
+        <div class="cp-card"><h3>Activities</h3><div class="ilist" id="act-list"></div><button class="addbtn" onclick="openActM()">+ Add Activity</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="mo" id="exp-modal">
+  <div class="mb"><button class="mc" onclick="closeMo('exp-modal')">✕</button>
+    <h2>Experience</h2><p class="ms">Add or edit work experience</p>
+    <input type="hidden" id="exp-ei" value="-1">
+    <div class="fg"><label>Job Title</label><input id="exp-role"></div>
+    <div class="fr"><div class="fg"><label>Company</label><input id="exp-company"></div><div class="fg"><label>Location</label><input id="exp-loc"></div></div>
+    <div class="fr"><div class="fg"><label>Start</label><input id="exp-start"></div><div class="fg"><label>End</label><input id="exp-end"></div></div>
+    <div class="fg"><label>Brief Summary (1-2 lines shown on card)</label><input id="exp-brief" placeholder="e.g. HR Operations & Member Management"></div>
+    <div class="fg"><label>Responsibilities (one per line)</label><textarea id="exp-bullets" style="min-height:120px;"></textarea></div>
+    <button class="bp" onclick="saveExp()">Save Experience</button>
+  </div>
+</div>
+<div class="mo" id="edu-modal">
+  <div class="mb"><button class="mc" onclick="closeMo('edu-modal')">✕</button>
+    <h2>Education</h2><p class="ms">Add or edit education</p>
+    <input type="hidden" id="edu-ei" value="-1">
+    <div class="fg"><label>Degree</label><input id="edu-degree"></div>
+    <div class="fg"><label>Institution</label><input id="edu-school"></div>
+    <div class="fr"><div class="fg"><label>Year</label><input id="edu-year"></div><div class="fg"><label>Grade</label><input id="edu-grade"></div></div>
+    <button class="bp" onclick="saveEdu()">Save</button>
+  </div>
+</div>
+<div class="mo" id="act-modal">
+  <div class="mb"><button class="mc" onclick="closeMo('act-modal')">✕</button>
+    <h2>Activity</h2><p class="ms">Add or edit activity</p>
+    <input type="hidden" id="act-ei" value="-1">
+    <div class="fg"><label>Title</label><input id="act-title"></div>
+    <div class="fg"><label>Year</label><input id="act-year"></div>
+    <div class="fg"><label>Description</label><textarea id="act-desc"></textarea></div>
+    <button class="bp" onclick="saveAct()">Save</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     EXPERIENCE FULLSCREEN MODAL
+════════════════════════════════ -->
+<div class="exp-modal" id="exp-detail-modal">
+  <div class="exp-modal-backdrop" onclick="closeExpDetail()"></div>
+  <div class="exp-modal-box">
+    <div class="exp-modal-header">
+      <div class="exp-modal-num" id="emd-num">01</div>
+      <div class="exp-modal-period" id="emd-period"></div>
+      <div class="exp-modal-role" id="emd-role"></div>
+      <div class="exp-modal-company" id="emd-company"></div>
+      <button class="exp-modal-close" onclick="closeExpDetail()">✕</button>
+    </div>
+    <div class="exp-modal-body">
+      <div class="exp-modal-label">Key Responsibilities</div>
+      <ul class="exp-modal-bullets" id="emd-bullets"></ul>
+      <div class="exp-modal-nav">
+        <button class="exp-modal-nav-btn" onclick="prevExpDetail()">← Previous Role</button>
+        <button class="exp-modal-nav-btn" onclick="nextExpDetail()">Next Role →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PORTFOLIO
+════════════════════════════════ -->
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="particles" id="particles"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-line"><div class="hero-line-bar"></div><div class="hero-line-text" id="d-tag">Business Operations Professional</div></div>
+    <h1 class="hero-name" id="d-name">Ragothaman <em>S</em></h1>
+    <p class="hero-sub" id="d-desc">MBA – HR & Operations Management · B.E. Mechanical Engineering · NGO Leader · Chennai</p>
+    <div class="hero-pills" id="d-pills">
+      <a class="pill" id="d-phone">📞 +91 8248769711</a>
+      <a class="pill" id="d-email">✉ ragothaman0399@gmail.com</a>
+      <a class="pill" id="d-loc">📍 Chennai</a>
+      <a class="pill" id="d-li">🔗 LinkedIn</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n" id="d-s1">5+</div><div class="stat-l">Years Exp</div></div>
+      <div class="stat"><div class="stat-n" id="d-s2">20+</div><div class="stat-l">Projects</div></div>
+      <div class="stat"><div class="stat-n" id="d-s3">300+</div><div class="stat-l">Lives Impacted</div></div>
+      <div class="stat"><div class="stat-n" id="d-s4">10+</div><div class="stat-l">Events</div></div>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <div class="nav-logo" id="nav-logo">R.S</div>
+  <div class="nav-links">
+    <a href="#about" class="nav-a">About</a>
+    <a href="#skills" class="nav-a">Skills</a>
+    <a href="#experience" class="nav-a">Experience</a>
+    <a href="#education" class="nav-a">Education</a>
+    <a href="#activities" class="nav-a">Activities</a>
+    <a href="#contact" class="nav-a">Contact</a>
+  </div>
+</nav>
+
+<!-- ABOUT -->
+<section class="sec sec-alt" id="about">
+  <div class="sec-eye"><div class="sec-eye-bar"></div><div class="sec-eye-txt">About Me</div></div>
+  <div class="sec-title">Professional Summary</div>
+  <div class="about-body">
+    <p class="about-text" id="d-summary">Loading...</p>
+    <div class="about-aside" id="d-about-tags"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-eye"><div class="sec-eye-bar"></div><div class="sec-eye-txt">Competencies</div></div>
+  <div class="sec-title">Core Skills</div>
+  <div class="skills-wrap" id="d-skills"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec" id="experience">
+  <div class="exp-depth"></div>
+  <div class="exp-sec-head">
+    <div class="sec-eye"><div class="sec-eye-bar"></div><div class="sec-eye-txt">Career Journey</div></div>
+    <div class="sec-title" style="margin-bottom:0;">Work Experience</div>
+    <p style="font-size:12px;color:var(--silver);margin-top:8px;letter-spacing:.5px;">Click any card to view full details</p>
+  </div>
+  <div class="carousel-stage" id="carousel-stage">
+    <div class="carousel-belt" id="carousel-belt"></div>
+  </div>
+  <div class="carousel-nav">
+    <button class="c-btn" onclick="cPrev()"><span>&#8592;</span></button>
+    <div class="c-dots" id="c-dots"></div>
+    <div class="c-prog" id="c-prog"><em>1</em> / 1</div>
+    <button class="c-btn" onclick="cNext()"><span>&#8594;</span></button>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="sec sec-alt" id="education">
+  <div class="sec-eye"><div class="sec-eye-bar"></div><div class="sec-eye-txt">Academic</div></div>
+  <div class="sec-title">Education</div>
+  <div class="edu-grid" id="d-edu"></div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="sec" id="activities">
+  <div class="sec-eye"><div class="sec-eye-bar"></div><div class="sec-eye-txt">Beyond Work</div></div>
+  <div class="sec-title">Activities & Achievements</div>
+  <div class="act-grid" id="d-act"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <p style="font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Get In Touch</p>
+  <h2 class="contact-title">Let's Connect</h2>
+  <p class="contact-sub">Open to full-time · Freelance consulting · NGO & CSR partnerships</p>
+  <div class="contact-pills">
+    <a class="c-pill" id="d-phone2">📞 +91 8248769711</a>
+    <a class="c-pill" id="d-email2">✉ ragothaman0399@gmail.com</a>
+    <a class="c-pill" id="d-loc2">📍 Chennai – 600082</a>
+    <a class="c-pill" id="d-li2">🔗 LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span id="d-footer">Ragothaman S</span>
+  <span>Portfolio · <span>Open to Opportunities</span></span>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ani(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ani);})();
+
+// ── PARTICLES ──
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    const s=Math.random()*3+1;
+    p.className='particle';
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*8}s;opacity:${Math.random()*.4+.1};`;
+    c.appendChild(p);
+  }
+})();
+
+// ── DATA ──
+let D={
+  profile:{name:"Ragothaman S",title:"Business Operations Professional",desc:"MBA – HR & Operations Management  ·  B.E. Mechanical Engineering  ·  NGO Leader  ·  Chennai",phone:"+91 8248769711",email:"ragothaman0399@gmail.com",location:"Chennai – 600082",linkedin:"linkedin.com/in/ragothaman-s",exp:"5+",projects:"20+",impact:"300+",events:"10+"},
+  summary:"Results-driven Business Operations professional with an MBA in HR & Operations Management and a foundation in Mechanical Engineering. Brings 5+ years of cross-functional experience spanning HR administration, public relations, government operations, and NGO leadership. Demonstrated ability to manage end-to-end operational workflows, lead large-scale events, and coordinate multi-stakeholder projects. Adept at leveraging data-driven insights, digital tools, and process improvement methodologies to drive measurable organisational growth.",
+  skills:["Business Operations","HR Administration","Performance Tracking","Process Improvement","Stakeholder Management","Data Analysis (Excel)","Google Analytics","Social Media Management","Graphic Design","Event Management","CSR Coordination","Change Management","Quality Assurance","Content Writing","People Analytics","Governance & Compliance"],
+  experience:[
+    {role:"Business Operations Executive (HR & Admin)",company:"GRIP",location:"Chennai",start:"Jan 2026",end:"Present",brief:"HR Operations, Member Mentoring & Digital Management",bullets:["Business Analysis, Strategy & Performance Tracking: Analysed operational workflows and member performance data in Excel — identifying performance gaps, building reports, tracking KPIs such as 121 meetings, referrals given, visitors invited, and business conversions, and presenting data-driven insights to management to implement growth enablement strategies.","Member Relations, Mentoring & Stakeholder Coordination: Guided and mentored 16 business members individually — tracking goals, supporting growth, and ensuring active participation in meetings, presentations, and spark sessions. Coordinated with all members via calls and messages, confirmed attendance, followed up on referrals, and facilitated cross-functional collaboration to streamline internal communications and project delivery.","Digital Quality Assurance & Analytics: Conducted regular QA checks on the company website and mobile app — identifying errors, flagging outdated content, documenting bugs, and coordinating fixes with relevant teams to ensure a seamless user experience. Tracked website traffic and user behaviour using Google Analytics, monitored key performance metrics, and presented findings to management to inform digital strategy decisions.","Design & Social Media Management: Designed all marketing and promotional posters using graphic design tools for use across digital platforms and events. Managed official social media handles across Instagram, LinkedIn, Facebook, and X — scheduling posts, sharing content, and maintaining a consistent brand presence aligned with organisational objectives."]},
+    {role:"Business Development Executive (PR Officer)",company:"Onwords",location:"Chennai",start:"Oct 2025",end:"Nov 2025",brief:"Public Relations, Client Management & Business Development",bullets:["Public Relations & Strategy: Spearheaded PR campaigns and decision-making processes to enhance brand reputation and expand market presence in the B2B segment.","Client Management: Managed end-to-end client relationships for 10+ accounts — from initial engagement and relationship building to post-sales support — achieving consistently high satisfaction and retention rates.","Site Inspection: Conducted on-site technical evaluations of 10+ client locations to assess infrastructure requirements and determine product fitment.","Negotiation & Proposals: Prepared detailed product quotations and project estimates tailored to client-specific site assessments, supporting direct sales conversion."]},
+    {role:"Media & Communication Intern (Nodal Officer)",company:"Greater Chennai Corporation",location:"Chennai",start:"Aug 2024",end:"Jan 2025",brief:"Public Sector Operations, Governance & Communications",bullets:["Project Monitoring: Directed monitoring and inspection of large-scale public infrastructure projects for a civic body serving 10M+ citizens, ensuring departmental compliance with standards and timelines.","Grievance Management: Managed a multi-channel public grievance system handling 200+ cases per month — improving average response efficiency through systematic follow-up protocols.","Data Management: Maintained and updated Excel-based databases tracking project milestones, stakeholder actions, and compliance status across 15+ government departments.","Strategic Liaison: Acted as the primary conduit between Head Office senior leadership and field-level government officials — ensuring seamless transmission of critical directives.","Operational Governance: Audited performance of 30+ field officials, producing analytical reports that informed senior management decisions and operational corrections."]},
+    {role:"Managing Trustee",company:"Integrity People NGO",location:"Chennai",start:"Jan 2020",end:"Present",brief:"NGO Leadership, CSR Coordination & Community Impact",bullets:["Strategic Leadership: Lead all trust operations including volunteer coordination for a team of 50+ volunteers, inventory management, and large-scale event planning across Tamil Nadu and Kerala.","Smile@thon 2026: Led back-to-back community distribution drives serving 300+ tribal families across Kerala and Thiruvannamalai — managing logistics, beneficiary coordination, and on-ground execution.","CSR Partnership (2024): Facilitated a CSR initiative in partnership with CAPCO, a Wipro company, at villages in Chengalpattu and Minjur — coordinating logistics, beneficiary outreach, and stakeholder reporting.","Community Outreach: Oversee end-to-end execution of community projects, focusing on people interaction, volunteer management, and innovative idea generation for social impact."]}
+  ],
+  education:[
+    {degree:"MBA – HR & Operations Management",school:"Jeppiaar Institute of Technology, Chennai",year:"2022 – 2024",grade:"72.27%"},
+    {degree:"B.E. – Mechanical Engineering",school:"Apollo Engineering College, Chennai",year:"2017 – 2021",grade:"75.3%"}
+  ],
+  activities:[
+    {title:"Live Green, Live Blue – Event Organiser",year:"2024",desc:"Orchestrated logistics and crowd management for India's largest street music festival."},
+    {title:"Chennai Day Quiz – Arbiter",year:"2024",desc:"Ensured total quality control and protocol enforcement."},
+    {title:"Global Conqueror – Management Conclave",year:"2023",desc:"Worked as organiser for a premier management event."},
+    {title:"1st TN Open Memory Championships – Arbiter",year:"2023",desc:"Managed quality control and judging protocols."},
+    {title:"AOZORA 2K22 – National Level Symposium",year:"2022",desc:"Organised and coordinated a national-level technical symposium."},
+    {title:"Smile@thon – Community Drive",year:"2026",desc:"Led distribution events serving 300+ tribal families across Kerala and Thiruvannamalai."}
+  ]
+};
+
+function loadD(){const s=localStorage.getItem('pf_v3');if(s){try{D=JSON.parse(s);}catch(e){}}}
+function saveD(){localStorage.setItem('pf_v3',JSON.stringify(D));}
+
+// ── CAROUSEL ──
+let cur_slide=0;
+let isAnimating=false;
+
+function buildCarousel(){
+  const belt=document.getElementById('carousel-belt');
+  const dots=document.getElementById('c-dots');
+  belt.innerHTML='';dots.innerHTML='';
+  const exp=D.experience;
+  const n=exp.length;
+  const cardW=340,gap=120;
+  const totalW=(cardW+gap)*n - gap;
+
+  exp.forEach((e,i)=>{
+    const card=document.createElement('div');
+    card.className='c-card';
+    card.id='cc'+i;
+    card.setAttribute('data-index',i);
+    card.innerHTML=`
+      <div class="c-card-face">
+        <div class="c-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="c-period">${e.start} — ${e.end}</div>
+        <div class="c-role">${e.role}</div>
+        <div class="c-company">${e.company} · ${e.location}</div>
+        <div class="c-brief">${e.brief||''}</div>
+        <div class="c-hint">View Details</div>
+      </div>`;
+    card.addEventListener('click',()=>{
+      if(i===cur_slide) openExpDetail(i);
+      else goSlide(i);
+    });
+    belt.appendChild(card);
+
+    const dot=document.createElement('button');
+    dot.className='c-dot'+(i===cur_slide?' on':'');
+    dot.onclick=()=>goSlide(i);
+    dots.appendChild(dot);
+  });
+  positionCards();
+}
+
+function positionCards(){
+  const exp=D.experience;
+  const n=exp.length;
+  const stage=document.getElementById('carousel-stage');
+  const stageW=stage.offsetWidth||window.innerWidth;
+  const cardW=340;
+  // spacing between cards — tighter so side cards are partially visible
+  const spacing=380;
+
+  exp.forEach((_,i)=>{
+    const card=document.getElementById('cc'+i);
+    if(!card) return;
+    // relative position from current slide
+    let rel=i-cur_slide;
+    // wrap around
+    if(rel > n/2) rel-=n;
+    if(rel < -n/2) rel+=n;
+
+    const absRel=Math.abs(rel);
+    const x=rel*spacing; // horizontal offset from center
+    const z=absRel===0?80:absRel===1?-40:-120; // depth
+    const rotY=rel*-12; // rotation
+    const scale=absRel===0?1:absRel===1?.82:.65;
+    const opacity=absRel===0?1:absRel===1?.55:.28;
+    const zIndex=100-absRel*10;
+
+    card.style.cssText=`
+      position:absolute;
+      width:${cardW}px;
+      left:calc(50% + ${x}px);
+      top:50%;
+      transform:translateX(-50%) translateY(-50%) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale});
+      opacity:${opacity};
+      z-index:${zIndex};
+      filter:${absRel===0?'brightness(1)':'brightness(.7)'};
+      transition:all .75s cubic-bezier(.25,.46,.45,.94);
+      pointer-events:${absRel<=1?'auto':'none'};
+    `;
+    card.classList.toggle('active',i===cur_slide);
+  });
+
+  // dots
+  document.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('on',i===cur_slide));
+  const p=document.getElementById('c-prog');
+  if(p) p.innerHTML=`<em>${cur_slide+1}</em> / ${n}`;
+}
+
+function goSlide(idx){
+  const n=D.experience.length;
+  cur_slide=((idx%n)+n)%n;
+  positionCards();
+}
+function cNext(){goSlide(cur_slide+1);}
+function cPrev(){goSlide(cur_slide-1);}
+
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('exp-detail-modal').classList.contains('open')){
+    if(e.key==='ArrowRight') nextExpDetail();
+    if(e.key==='ArrowLeft') prevExpDetail();
+    if(e.key==='Escape') closeExpDetail();
+    return;
+  }
+  if(e.key==='ArrowRight') cNext();
+  if(e.key==='ArrowLeft') cPrev();
+});
+
+// Touch
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{
+  const d=tx-e.changedTouches[0].clientX;
+  if(Math.abs(d)>50){d>0?cNext():cPrev();}
+});
+
+// ── EXP DETAIL MODAL ──
+let detailIdx=0;
+function openExpDetail(i){
+  detailIdx=i;
+  renderExpDetail();
+  document.getElementById('exp-detail-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeExpDetail(){
+  document.getElementById('exp-detail-modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function renderExpDetail(){
+  const e=D.experience[detailIdx];
+  document.getElementById('emd-num').textContent=String(detailIdx+1).padStart(2,'0');
+  document.getElementById('emd-period').textContent=`${e.start} — ${e.end}`;
+  document.getElementById('emd-role').textContent=e.role;
+  document.getElementById('emd-company').textContent=`${e.company}  ·  ${e.location}`;
+  document.getElementById('emd-bullets').innerHTML=e.bullets.map(b=>{
+    const parts=b.split(':');
+    if(parts.length>1){
+      return `<li><span class="bul-icon">◆</span><span class="bul-text"><strong>${parts[0]}:</strong>${parts.slice(1).join(':')}</span></li>`;
+    }
+    return `<li><span class="bul-icon">◆</span><span class="bul-text">${b}</span></li>`;
+  }).join('');
+}
+function nextExpDetail(){detailIdx=(detailIdx+1)%D.experience.length;renderExpDetail();goSlide(detailIdx);}
+function prevExpDetail(){detailIdx=(detailIdx-1+D.experience.length)%D.experience.length;renderExpDetail();goSlide(detailIdx);}
+
+// ── RENDER PORTFOLIO ──
+function renderPortfolio(){
+  const p=D.profile;
+  document.getElementById('d-tag').textContent=p.title;
+  const pts=p.name.split(' '),last=pts.pop();
+  document.getElementById('d-name').innerHTML=pts.join(' ')+' <em>'+last+'</em>';
+  document.getElementById('d-desc').textContent=p.desc;
+  document.getElementById('d-phone').textContent='📞 '+p.phone;
+  document.getElementById('d-email').textContent='✉ '+p.email;
+  document.getElementById('d-loc').textContent='📍 '+p.location;
+  document.getElementById('d-li').textContent='🔗 '+p.linkedin;
+  document.getElementById('d-s1').textContent=p.exp;
+  document.getElementById('d-s2').textContent=p.projects;
+  document.getElementById('d-s3').textContent=p.impact;
+  document.getElementById('d-s4').textContent=p.events;
+  document.getElementById('d-phone2').textContent='📞 '+p.phone;
+  document.getElementById('d-email2').textContent='✉ '+p.email;
+  document.getElementById('d-loc2').textContent='📍 '+p.location;
+  document.getElementById('d-li2').textContent='🔗 '+p.linkedin;
+  document.getElementById('d-footer').textContent=p.name;
+  document.getElementById('nav-logo').textContent=p.name.split(' ').map(w=>w[0]).join('.')+'.';
+  document.getElementById('d-summary').textContent=D.summary;
+
+  // About tags
+  document.getElementById('d-about-tags').innerHTML=[
+    ['🎓','MBA – HR & Operations Management'],
+    ['⚙','B.E. Mechanical Engineering'],
+    ['🏛','Greater Chennai Corporation – Nodal Officer'],
+    ['🤝','Integrity People NGO – Managing Trustee'],
+    ['📊','5+ Years Cross-Sector Experience'],
+    ['📍','Based in Chennai, Tamil Nadu']
+  ].map(([ic,t])=>`<div class="about-tag"><span class="about-tag-icon">${ic}</span>${t}</div>`).join('');
+
+  document.getElementById('d-skills').innerHTML=D.skills.map(s=>`<span class="s-chip">${s}</span>`).join('');
+  document.getElementById('d-edu').innerHTML=D.education.map(e=>`
+    <div class="edu-card">
+      <div class="edu-deg">${e.degree}</div>
+      <div class="edu-school">${e.school}</div>
+      <div class="edu-year">${e.year}</div>
+      <div class="edu-grade">${e.grade}</div>
+    </div>`).join('');
+  document.getElementById('d-act').innerHTML=D.activities.map(a=>`
+    <div class="act-card">
+      <div class="act-yr">${a.year}</div>
+      <div class="act-ttl">${a.title}</div>
+      <div class="act-dsc">${a.desc}</div>
+    </div>`).join('');
+
+  buildCarousel();
+}
+
+// ── CONTROL PANEL ──
+function toggleCP(){
+  const cp=document.getElementById('control-panel');
+  cp.classList.toggle('open');
+  if(cp.classList.contains('open')) populateCP();
+}
+function cpNav(s){
+  document.querySelectorAll('.cp-sec').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.cp-ni').forEach(x=>x.classList.remove('on'));
+  document.getElementById('cp-'+s).classList.add('on');
+  document.getElementById('nav-'+s).classList.add('on');
+}
+function populateCP(){
+  const p=D.profile;
+  ['name','title','desc','phone','email','location','linkedin','exp','projects','impact','events'].forEach(k=>{const el=document.getElementById('p-'+k);if(el)el.value=p[k]||'';});
+  document.getElementById('s-text').value=D.summary;
+  renderSkillsList();renderExpList();renderEduList();renderActList();
+}
+function saveAll(){
+  D.profile={
+    name:g('p-name')||D.profile.name,title:g('p-title')||D.profile.title,
+    desc:g('p-desc')||D.profile.desc,phone:g('p-phone')||D.profile.phone,
+    email:g('p-email')||D.profile.email,location:g('p-location')||D.profile.location,
+    linkedin:g('p-linkedin')||D.profile.linkedin,exp:g('p-exp')||D.profile.exp,
+    projects:g('p-projects')||D.profile.projects,impact:g('p-impact')||D.profile.impact,events:g('p-events')||D.profile.events
+  };
+  D.summary=g('s-text')||D.summary;
+  saveD();renderPortfolio();showToast('✓ All changes saved!');
+}
+function g(id){const el=document.getElementById(id);return el?el.value:'';}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+function renderSkillsList(){document.getElementById('skills-list').innerHTML=D.skills.map((s,i)=>`<div class="icard"><div><div class="icard-t">${s}</div></div><div class="icard-a"><button class="ibtn del" onclick="remSkill(${i})">✕</button></div></div>`).join('');}
+function addSkill(){const v=document.getElementById('new-skill').value.trim();if(!v)return;D.skills.push(v);document.getElementById('new-skill').value='';renderSkillsList();saveD();renderPortfolio();showToast('Skill added!');}
+document.getElementById('new-skill').addEventListener('keypress',e=>{if(e.key==='Enter')addSkill();});
+function remSkill(i){D.skills.splice(i,1);renderSkillsList();saveD();renderPortfolio();}
+
+function renderExpList(){document.getElementById('exp-list').innerHTML=D.experience.map((e,i)=>`<div class="icard"><div><div class="icard-t">${e.role}</div><div class="icard-s">${e.company} · ${e.start}–${e.end}</div></div><div class="icard-a"><button class="ibtn" onclick="editExp(${i})">✏</button><button class="ibtn del" onclick="remExp(${i})">✕</button></div></div>`).join('');}
+function openExpM(idx){
+  document.getElementById('exp-ei').value=idx!==undefined?idx:-1;
+  if(idx!==undefined){const e=D.experience[idx];document.getElementById('exp-role').value=e.role;document.getElementById('exp-company').value=e.company;document.getElementById('exp-loc').value=e.location;document.getElementById('exp-start').value=e.start;document.getElementById('exp-end').value=e.end;document.getElementById('exp-brief').value=e.brief||'';document.getElementById('exp-bullets').value=e.bullets.join('\n');}
+  else{['exp-role','exp-company','exp-loc','exp-start','exp-end','exp-brief','exp-bullets'].forEach(id=>document.getElementById(id).value='');}
+  document.getElementById('exp-modal').classList.add('open');
+}
+function editExp(i){openExpM(i);}
+function remExp(i){if(confirm('Remove?')){D.experience.splice(i,1);renderExpList();saveD();renderPortfolio();showToast('Removed');}}
+function saveExp(){const idx=parseInt(document.getElementById('exp-ei').value);const obj={role:g('exp-role'),company:g('exp-company'),location:g('exp-loc'),start:g('exp-start'),end:g('exp-end'),brief:g('exp-brief'),bullets:g('exp-bullets').split('\n').filter(b=>b.trim())};if(idx>=0)D.experience[idx]=obj;else D.experience.unshift(obj);closeMo('exp-modal');renderExpList();saveD();renderPortfolio();showToast('Saved!');}
+
+function renderEduList(){document.getElementById('edu-list').innerHTML=D.education.map((e,i)=>`<div class="icard"><div><div class="icard-t">${e.degree}</div><div class="icard-s">${e.school}</div></div><div class="icard-a"><button class="ibtn" onclick="editEdu(${i})">✏</button><button class="ibtn del" onclick="remEdu(${i})">✕</button></div></div>`).join('');}
+function openEduM(idx){document.getElementById('edu-ei').value=idx!==undefined?idx:-1;if(idx!==undefined){const e=D.education[idx];document.getElementById('edu-degree').value=e.degree;document.getElementById('edu-school').value=e.school;document.getElementById('edu-year').value=e.year;document.getElementById('edu-grade').value=e.grade;}else{['edu-degree','edu-school','edu-year','edu-grade'].forEach(id=>document.getElementById(id).value='');}document.getElementById('edu-modal').classList.add('open');}
+function editEdu(i){openEduM(i);}
+function remEdu(i){if(confirm('Remove?')){D.education.splice(i,1);renderEduList();saveD();renderPortfolio();showToast('Removed');}}
+function saveEdu(){const idx=parseInt(document.getElementById('edu-ei').value);const obj={degree:g('edu-degree'),school:g('edu-school'),year:g('edu-year'),grade:g('edu-grade')};if(idx>=0)D.education[idx]=obj;else D.education.push(obj);closeMo('edu-modal');renderEduList();saveD();renderPortfolio();showToast('Saved!');}
+
+function renderActList(){document.getElementById('act-list').innerHTML=D.activities.map((a,i)=>`<div class="icard"><div><div class="icard-t">${a.title}</div><div class="icard-s">${a.year}</div></div><div class="icard-a"><button class="ibtn" onclick="editAct(${i})">✏</button><button class="ibtn del" onclick="remAct(${i})">✕</button></div></div>`).join('');}
+function openActM(idx){document.getElementById('act-ei').value=idx!==undefined?idx:-1;if(idx!==undefined){const a=D.activities[idx];document.getElementById('act-title').value=a.title;document.getElementById('act-year').value=a.year;document.getElementById('act-desc').value=a.desc;}else{['act-title','act-year','act-desc'].forEach(id=>document.getElementById(id).value='');}document.getElementById('act-modal').classList.add('open');}
+function editAct(i){openActM(i);}
+function remAct(i){if(confirm('Remove?')){D.activities.splice(i,1);renderActList();saveD();renderPortfolio();showToast('Removed');}}
+function saveAct(){const idx=parseInt(document.getElementById('act-ei').value);const obj={title:g('act-title'),year:g('act-year'),desc:g('act-desc')};if(idx>=0)D.activities[idx]=obj;else D.activities.push(obj);closeMo('act-modal');renderActList();saveD();renderPortfolio();showToast('Saved!');}
+
+function closeMo(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mo').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// Resize handler
+window.addEventListener('resize',()=>positionCards());
+
+// ── INIT ──
+loadD();
+renderPortfolio();
+</script>
+</body>
+</html>
